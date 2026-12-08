@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JemLab Command Center</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header><h1>JemLab Command Center</h1><span id="overall" class="pill na" role="status">loading</span><span class="sp"></span><span class="sub" id="refresh">read-only</span></header>
+<main>
+<section class="tiles" id="tiles" aria-label="Summary"></section>
+<div class="grid"><section class="card" id="c-fresh"></section><section class="card" id="c-host"></section></div>
+<section class="card" id="c-vms"></section>
+<section class="card" id="c-guests"></section>
+<div class="grid"><section class="card" id="c-ad"></section><section class="card" id="c-repl"></section></div>
+<div class="grid"><section class="card" id="c-groups"></section><section class="card" id="c-users"></section></div>
+<section class="card" id="c-gpo"></section>
+<div class="grid"><section class="card" id="c-sec"></section><section class="card" id="c-secevents"></section></div>
+<div class="grid"><section class="card" id="c-patch"></section><section class="card" id="c-drift"></section></div>
+<div class="grid"><section class="card" id="c-cp"></section><section class="card" id="c-sched"></section></div>
+<section class="card" id="c-inc"></section>
+<section class="card" id="c-auto"></section>
+<footer>Every panel shows when its data was collected. "Unavailable" means the collector could not read that source; nothing is estimated. Metered max memory comes from Measure-VM and in this lab matched each VM's startup memory, so read the demand figure for what a VM really needs. This page can change nothing.</footer>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

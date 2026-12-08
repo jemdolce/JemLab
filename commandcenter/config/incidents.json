@@ -1,0 +1,11 @@
+{
+  "incidents": [
+    { "date": "2026-10-19", "title": "Built-in Administrator sign-in failure", "status": "resolved", "lesson": "Typing/keyboard mapping in the Hyper-V console, not policy. Keep a second admin path; never restore the only checkpoint." },
+    { "date": "2026-10-19", "title": "Stale checkpoint description (automatic checkpoint)", "status": "resolved", "lesson": "Disable automatic checkpoints on DCs; re-list checkpoints before acting." },
+    { "date": "2026-10-21", "title": "Time-zone confusion (guest PST vs host EST)", "status": "resolved", "lesson": "Compare clocks in UTC." },
+    { "date": "2026-10-27", "title": "Time hierarchy broken after DC02 promotion", "status": "resolved", "lesson": "PDC emulator must be an authoritative reliable time source in an isolated lab." },
+    { "date": "2026-10-27", "title": "Clients used only DC01 for DNS", "status": "resolved", "lesson": "Every member lists both DCs; proven by failover test." },
+    { "date": "2026-10-27", "title": "adm-pnair self-lockout (5 bad passwords, PSO-Admin)", "status": "resolved", "lesson": "Protected Users blocks Enhanced Session (RDP, logon type 10). Use a basic session." },
+    { "date": "2026-10-27", "title": "WIN11-01 secure channel transient failure (Netlogon 5719)", "status": "monitoring", "lesson": "Seen at boot and during a health run; recovered on its own. Watch for recurrence." }
+  ]
+}

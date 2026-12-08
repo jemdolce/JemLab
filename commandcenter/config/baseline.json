@@ -1,0 +1,10 @@
+{
+  "protectedUsers": ["adm-jrivera", "adm-mwebb", "adm-pnair"],
+  "domainAdmins": ["Administrator", "adm-jrivera"],
+  "domainControllers": 2,
+  "memberDnsServers": "192.168.77.10,192.168.77.11",
+  "fileShares": 6,
+  "psoNames": ["PSO-Admin", "PSO-Standard"],
+  "defenderRealtime": true,
+  "firewallAllProfiles": true
+}

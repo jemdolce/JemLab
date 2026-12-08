@@ -1,0 +1,38 @@
+THIRD-PARTY NOTICES for the JemLab Account Lookup tool (Show-LabAccountLookup.ps1)
+
+Some approaches in this tool are adapted from the open-source project below. Its licence text is reproduced here as
+the licence requires. This notice covers that material only.
+
+--------------------------------------------------------------------------------
+ADTools
+https://github.com/RobHolme/ADTools
+Used for: the approach of asking every domain controller about an account's lockout state with a short timeout, the
+sAMAccountType search filter, reading the IsAccountLocked property from the account object, and the list of
+userAccountControl option names.
+
+MIT License
+
+Copyright (c) 2020 Rob Holme
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+Active Directory User Lookup Form by Tommy Maynard (tommymaynard.com)
+https://gist.github.com/tommymaynard/b833e7fa33dd76f2484b73db58a7d281
+Reference for the Account Lookup window layout.

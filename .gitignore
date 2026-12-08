@@ -1,0 +1,29 @@
+# Generated output
+logs/
+backups/
+reports/
+commandcenter/data/
+commandcenter/web/data.js
+config/account-inventory.csv
+ou-sddl.json
+
+# Virtual machines and disk images
+*.vhd
+*.vhdx
+*.avhdx
+*.vmcx
+*.vmrs
+*.iso
+
+# Local configuration and credentials
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+
+# Temporary files
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
