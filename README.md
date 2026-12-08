@@ -17,6 +17,8 @@ This repository contains the administrative scripts, infrastructure validation t
 
 The domain is `ad.jemlab.test`. The lab network has no route to the internet; a virtual machine gets a temporary connection only for updates or activation. All people and accounts are fictional.
 
+![Hyper-V Manager showing DC01, DC02, FS01 and WIN11-01 running](images/hyper-v-vms.png)
+
 ## Infrastructure and technologies
 
 - Hyper-V and PowerShell Direct
@@ -31,31 +33,11 @@ Administrative separation, as built:
 - **Admin OUs and role groups:** one admin account each for Tier 0, 1 and 2.
 - **Delegation:** the helpdesk group can reset passwords and unlock accounts in the standard user OUs only.
 - **Protected Users:** the three admin accounts. The built-in Administrator is left out on purpose.
-- **Sign-in restrictions:** Tier 0 and Tier 1 admin groups are denied sign-in on workstations. There are no equivalent deny rules on servers or domain controllers. The `JemLab-Admin-Restrictions` GPO is an empty, unlinked placeholder.
+- **Sign-in restrictions:** Tier 0 and Tier 1 admin groups are denied sign-in on workstations. There are no equivalent deny rules on servers or domain controllers.
 
-## Repository structure
+The organizational unit structure in Active Directory Users and Computers:
 
-| Folder | Contents |
-|---|---|
-| `scripts` | Infrastructure deployment, security, maintenance and helpdesk scripts |
-| `tests` | Pester validation tests |
-| `commandcenter` | The read-only dashboard |
-| `config` | Credential inventory template |
-| `icons` | Icons for the two helpdesk tools |
-| `images` | Screenshots |
-
-| Area | Scripts |
-|---|---|
-| Deployment | `Set-DC01Network`, `Deploy-ADForest`, `Build-ADStructure`, `Join-Win11Client`, `Join-FS01`, `Build-FileServer`, `Promote-DC02` |
-| Security | `Run-HardeningTest`, `Run-HardeningTiers`, `Test-ProtectedUsers`, `Deploy-LabLaps` |
-| Updates and licenses | `Invoke-LabEgressWindow`, `Invoke-LabPatchCycle`, `Invoke-LabPatchWave`, `Activate-EvalVM`, `Check-Licenses` |
-| Checks and reports | `Test-LabHealth`, `Invoke-LabPester`, `Test-DCFailover`, `Test-ShareAccess`, `Test-LabLogon`, `Test-LabVault`, `Get-LabActivityReport` |
-| Helpdesk | `Show-LabAccountLookup`, `Test-LabNetwork` |
-| Credentials | `JemLab.Vault`, `Initialize-LabVault`, `Enroll-LabCredential` |
-
-The scripts support the deployment and administration of JemLab but do not constitute a complete automated installer. Some infrastructure and security configurations were completed manually. Validation scripts assume that these configurations are already in place.
-
-The scripts expect to be in `C:\JemLab`, with `C:\JemLab\logs` present, and use the names and addresses above. Many of them change settings, so read a script before running it and use only a test environment.
+![Active Directory Users and Computers showing the JemLab organizational units, with FS01 in the Servers OU](images/ad-ou-structure.png)
 
 ## Helpdesk utilities
 
@@ -64,9 +46,15 @@ The scripts expect to be in `C:\JemLab`, with `C:\JemLab\logs` present, and use 
 
 For LAPS passwords the lab uses the open-source Simple LAPS GUI, which is credited below and not included here.
 
+Account Lookup, about to unlock a simulated user account:
+
+![Account Lookup window showing a locked account and a confirmation to unlock it](images/account-lookup.png)
+
 ## Command Center
 
 A read-only dashboard for virtual machines, Active Directory, replication, security events, patching, backups and configuration drift. Collectors run on the host and publish a static page to the workstation, so there is no web server. See [`commandcenter/README.md`](commandcenter/README.md).
+
+<img src="images/command-center.png" width="700" alt="Command Center dashboard showing machine, replication, sign-in and backup status">
 
 ## Infrastructure validation
 
@@ -80,6 +68,21 @@ The dashboard has its own offline smoke test using synthetic data:
 node commandcenter/tests/render-smoke.test.js
 ```
 
+## Repository structure
+
+| Folder | Contents |
+|---|---|
+| `scripts` | Infrastructure deployment, security, maintenance and helpdesk scripts |
+| `tests` | Pester validation tests |
+| `commandcenter` | The read-only dashboard |
+| `config` | Credential inventory template |
+| `icons` | Icons for the two helpdesk tools |
+| `images` | Screenshots |
+
+The scripts support the deployment and administration of JemLab but do not constitute a complete automated installer. Some infrastructure and security configurations were completed manually. Validation scripts assume that these configurations are already in place.
+
+The scripts expect to be in `C:\JemLab`, with `C:\JemLab\logs` present, and use the names and addresses above. Many of them change settings, so read a script before running it and use only a test environment.
+
 ## Credential management
 
 No passwords are stored in this repository. Scripts prompt for them or read them from a SecretStore vault on the host.
@@ -88,20 +91,6 @@ No passwords are stored in this repository. Scripts prompt for them or read them
 - The vault has no password so that scripts can run unattended. Processes running under the same Windows account can access the vault.
 - Much of the automation, including the dashboard collectors, uses the domain Administrator credential. This is a limitation of the lab's credential architecture.
 - `Test-DCFailover.ps1` and `Test-ShareAccess.ps1` pass test passwords to `net use` on the command line, where process auditing could record them.
-
-## Lab screenshots
-
-**The Command Center dashboard**, opened on the Windows 11 workstation.
-
-![Command Center dashboard showing machine, replication, sign-in and backup status](images/command-center.png)
-
-**Account Lookup**, about to unlock a simulated user account.
-
-![Account Lookup window showing a locked account and a confirmation to unlock it](images/account-lookup.png)
-
-**Pester tests**, output from one run during the project (40 of 40 passing).
-
-![Pester test output ending with 40 of 40 tests passed](images/pester-tests.png)
 
 ## References and acknowledgments
 
